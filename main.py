@@ -1,3 +1,4 @@
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -32,4 +33,21 @@ def complete_task(task_id: int):
         if task["id"] == task_id:
             task["completed"] = True
             return task
+    raise HTTPException(status_code=404, detail="Tarea no encontrada")
+
+
+@app.put("/tasks/{task_id}/reopen")
+def reopen_task(task_id: int):
+    for task in tasks:
+        if task["id"] == task_id:
+
+            if task["completed"] is False:
+                return {
+                    **task,
+                    "message": "La tarea ya está pendiente"
+                }
+
+            task["completed"] = False
+            return task
+
     raise HTTPException(status_code=404, detail="Tarea no encontrada")
